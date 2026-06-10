@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Leave Status</title>
+</head>
+<body>
+    <h2>My Leave Applications</h2>
+    <table>
+        <tr>
+            <th>Leave Type</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+        </tr>
+
+        {% for leave in leaves %}
+        <tr>
+            <td>{{ leave.leave_type }}</td>
+            <td>{{ leave.start_date }}</td>
+            <td>{{ leave.end_date }}</td>
+            <td>{{ leave.reason }}</td>
+            <td class="{{ leave.status }}">{{ leave.status }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td>No leave applications found</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/staff-dashboard/"> Back to Dashboard</a>
+</body>
+</html>

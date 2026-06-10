@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | SLMS</title>
+</head>
+<body>
+    <h1>SLMS Registration</h1>
+    <h2>Staff Leave Management System</h2>
+    <form method="POST">
+        {% csrf_token %}
+            <label>Username</label>
+            <input type="text" name="username" required>
+            <label>Password</label>
+            <input type="password" name="password" required>
+            <label>Role</label>
+            <select name="role" required>
+                <option value="">-- Select Role --</option>
+                <option value="admin">Admin</option>
+                <option value="staff">Staff</option>
+            </select>
+        <p>
+            Admin can manage staff and approve leave requests.
+        </p>
+        <button type="submit">Register</button>
+    </form>
+        <p>Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+        <p>
+            <a href="{% url 'home' %}"> Back to Home</a>
+        </p>
+</body>
+</html>

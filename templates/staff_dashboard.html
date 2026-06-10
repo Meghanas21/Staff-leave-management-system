@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Dashboard</title>
+</head>
+<body>
+<nav>
+        <a>SLMS - Staff</a>
+            <a href="{% url 'logout' %}">Logout</a>
+</nav>
+    <h3>
+        Welcome, {{ request.user.username }}
+    </h3>
+                <h5>Apply Leave</h5>
+                <p>Submit a new leave request</p>
+                <a href="{% url 'apply_leave' %}">
+                    Apply
+                </a>
+                <h5>My Leave Status</h5>
+                <p>View your leave requests</p>
+                <a href="{% url 'my_leaves' %}">
+                    View
+                </a>
+</body>
+</html>
